@@ -1,0 +1,55 @@
+# Collisions routières à Montréal : analyse et prédiction des zones à risque
+
+Projet de science des données sur les collisions routières à Montréal (2012 à 2021). Il couvre toute la chaîne : collecte automatique de données ouvertes, nettoyage, analyse exploratoire, analyse spatiale et modèles de prédiction.
+
+## Objectifs
+
+* Comprendre quand et dans quelles conditions les collisions se produisent (calendrier, météo, gravité).
+* Repérer où elles se concentrent (zones, intersections, réseau cyclable).
+* Prédire les zones à risque et le nombre de collisions par jour.
+
+## Données
+
+Cinq sources de données ouvertes, téléchargées automatiquement par le premier notebook :
+
+* Collisions routières de 2012 à 2021 (Ville de Montréal), soit 218 272 collisions
+* Réseau cyclable de Montréal (Ville de Montréal)
+* Météo quotidienne de l'aéroport Montréal-Trudeau (API d'Environnement Canada)
+* Comptages de véhicules, cyclistes et piétons aux intersections (Ville de Montréal)
+* Emplacement des feux de circulation (Données Québec)
+
+Les fichiers de données ne sont pas inclus dans ce dépôt à cause de leur taille. Le notebook 1 les télécharge.
+
+## Contenu du dépôt
+
+1. **1_Collecte.ipynb** : téléchargement et vérification des cinq sources de données.
+2. **2_exploration.ipynb** : nettoyage, variables temporelles, ajout de la météo, analyse exploratoire.
+3. **3_analyse_spatiale.ipynb** : cartes, découpage en carrés de 250 m, intersections dangereuses, collisions de cyclistes.
+4. **4_modeles.ipynb** : modèles de prédiction et carte interactive des zones à risque.
+
+Les notebooks sont conçus pour Google Colab et enregistrent leurs fichiers dans Google Drive.
+
+## Principaux résultats
+
+* Le nombre de collisions enregistrées chute d'environ 32 % en 2014, surtout pour les petites collisions avec dommages matériels, alors que les collisions graves restent stables. Cela suggère un changement de méthode d'enregistrement. L'analyse utilise donc les années 2014 à 2021.
+* Le moment le plus à risque de la semaine est le vendredi entre 15 h et 17 h.
+* La neige augmente fortement les collisions : environ 40 % de plus les jours avec 5 à 15 cm de neige. La pluie a peu d'effet, sauf au delà de 15 mm.
+* 53,5 % des collisions impliquant un vélo ont lieu sur une voie cyclable, avec une gravité presque identique à celle des collisions ailleurs.
+* 34,8 % des collisions ont lieu à moins de 30 m d'une intersection avec feux de circulation.
+* Modèle de zones à risque (carrés de 250 m par mois, entraîné sur 2015 à 2019, testé sur 2020 et 2021) : AUC d'environ 0,79 avec XGBoost. En ne retenant que les 10 % de cas jugés les plus à risque, on retrouve 42 % des collisions.
+* Prédiction du nombre de collisions par jour : en prédisant le ratio par rapport à la moyenne des 7 jours précédents, l'erreur moyenne passe à 7,1 collisions par jour, contre 8,2 pour la référence simple.
+
+## Méthodes et outils
+
+Python, pandas, GeoPandas, folium, scikit-learn (régression logistique, forêt aléatoire), XGBoost, Google Colab.
+
+## Limites
+
+* Les modèles font seulement un peu mieux qu'une référence basée sur l'historique récent des collisions.
+* La météo utilisée est celle observée, alors qu'une vraie utilisation demanderait des prévisions.
+* Le réseau cyclable et les feux de circulation reflètent la situation actuelle, et certains ont pu être installés après 2021.
+
+## Auteur
+
+Mouhamed Gningue
+LinkedIn : https://linkedin.com/in/mouhamed-gningue1
